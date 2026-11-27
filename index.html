@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMIGO | أميجو لتأجير السيارات السياحية</title>
+
+    <!-- وسوم المعاينة (Open Graph) لواتساب وفيسبوك -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="AMIGO | أميجو لتأجير السيارات السياحية">
+    <meta property="og:description" content="أحدث موديلات السيارات السياحية والفاخرة متاحة بسائق محترف بأفضل الأسعار اليومية والعروض المميزة.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80">
+    <meta property="og:locale" content="ar_AR">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f59e0b;
+            --primary-gold: #fbbf24;
+            --primary-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            --bg-dark: #070b14;
+            --bg-surface: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.72);
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --whatsapp: #22c55e;
+            --danger: #ef4444;
+            --info: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(56, 189, 248, 0.07) 0%, transparent 40%),
+                radial-gradient(rgba(251, 191, 36, 0.06) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 26px 26px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(7, 11, 20, 0.88);
+            backdrop-filter: blur(12px);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            -webkit-text-fill-color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        .admin-btn {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary-gold);
+            padding: 7px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .admin-btn:hover {
+            background: var(--primary-gradient);
+            color: #070b14;
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+        }
+
+        .hero {
+            background: linear-gradient(180deg, rgba(7, 11, 20, 0.72) 0%, rgba(7, 11, 20, 0.96) 100%), 
+                        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            padding: 85px 5% 75px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: var(--primary-gold);
+            padding: 5px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-car-watermark {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(245, 158, 11, 0.05);
+            white-space: nowrap;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            margin-bottom: 14px;
+            background: linear-gradient(to left, #ffffff, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .container {
+            padding: 45px 5%;
+            max-width: 1220px;
+            margin: auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.9rem;
+            margin-bottom: 35px;
+            color: var(--primary-gold);
+            font-weight: 900;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 70px;
+            height: 3px;
+            background: var(--primary-gradient);
+            margin: 8px auto 0;
+            border-radius: 3px;
+        }
+
+        .cars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 28px;
+        }
+
+        .car-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.35s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        .car-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 15px 35px rgba(245, 158, 11, 0.12);
+        }
+
+        .offer-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: white;
+            padding: 4px 13px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+            z-index: 2;
+        }
+
+        .driver-tag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(7, 11, 20, 0.85);
+            border: 1px solid rgba(245, 158, 11, 0.5);
+            color: var(--primary-gold);
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .car-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .car-details {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .car-title {
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .car-specs {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        /* صندوق الأيام المحجوزة على الكارت */
+        .booked-dates-box {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 15px;
+            font-size: 0.82rem;
+        }
+
+        .booked-dates-title {
+            color: #fca5a5;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .booked-date-pill {
+            display: inline-block;
+            background: rgba(239, 68, 68, 0.22);
+            color: #fecaca;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin: 2px 3px 2px 0;
+            font-weight: 600;
+            font-size: 0.78rem;
+        }
+
+        .available-pill {
+            display: inline-block;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .price-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            margin-bottom: 15px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .price {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: var(--primary-gold);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-right: 8px;
+        }
+
+        .book-btn {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: #070b14;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.25);
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(3, 6, 12, 0.86);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: #111827;
+            padding: 25px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 540px;
+            max-height: 92vh;
+            overflow-y: auto;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: var(--text-muted);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .close-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: #070b14;
+            color: white;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* زر اختيار الصورة من معرض الصور */
+        .gallery-upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 16px;
+            background: #070b14;
+            border: 2px dashed rgba(245, 158, 11, 0.45);
+            border-radius: 12px;
+            color: var(--primary-gold);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.25s ease;
+        }
+
+        .gallery-upload-box:hover {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: var(--primary-gold);
+        }
+
+        .gallery-preview-img {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 8px;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            display: none;
+        }
+
+        /* حقل مقفول (بسائق فقط) */
+        .locked-field {
+            background: rgba(245, 158, 11, 0.08) !important;
+            border: 1px solid rgba(245, 158, 11, 0.4) !important;
+            color: var(--primary-gold) !important;
+            font-weight: 700;
+            cursor: not-allowed;
+            opacity: 0.95;
+        }
+
+        .whatsapp-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+            transition: 0.3s;
+        }
+
+        .whatsapp-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+        }
+
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: 110px;
+            padding: 9px 10px;
+            background: #070b14;
+            color: #cbd5e1;
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-gradient);
+            color: #070b14;
+            border-color: transparent;
+        }
+
+        .record-item {
+            background: #070b14;
+            padding: 14px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-right: 4px solid var(--primary);
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        /* الأيقونة المنورة لمن عليه باقي فلوس أو عربون */
+        .glow-alert-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid #fbbf24;
+            color: #fde047;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            animation: pulseGlow 1.4s infinite alternate;
+        }
+
+        .glow-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #fbbf24;
+            box-shadow: 0 0 10px #fbbf24, 0 0 18px #f59e0b;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 5px rgba(251, 191, 36, 0.3);
+                transform: scale(1);
+            }
+            100% {
+                box-shadow: 0 0 16px rgba(251, 191, 36, 0.85);
+                transform: scale(1.03);
+            }
+        }
+
+        /* الأيقونة العادية لمن دفع بالكامل */
+        .paid-normal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.35);
+            color: #86efac;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .payment-method-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            padding: 2px 9px;
+            border-radius: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .note-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-right: 2px solid #64748b;
+            padding: 6px 10px;
+            margin-top: 8px;
+            border-radius: 6px;
+            color: #cbd5e1;
+            font-size: 0.84rem;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .settle-btn {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .settle-btn:hover {
+            background: #22c55e;
+            color: #070b14;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.18);
+            border: 1px solid var(--danger);
+            color: #fca5a5;
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 26px 15px;
+            background: #04070d;
+            color: var(--text-muted);
+            margin-top: auto;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        footer strong {
+            color: var(--primary-gold);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero-car-watermark { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">AMIGO <span>| أميجو للسياحة</span></div>
+        <button class="admin-btn" onclick="openAdminLogin()">دخول الإدارة 🔐</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-car-watermark">🚘 AMIGO VIP CARS 🚘</div>
+        <div class="hero-badge">✨ خدمة رجال الأعمال والسياحة الفاخرة</div>
+        <h1>AMIGO لتأجير السيارات السياحية</h1>
+        <p>أحدث موديلات السيارات السياحية والفاخرة متاحة بسائق محترف بأفضل الأسعار اليومية والعروض المميزة.</p>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">أسطول السيارات المتاحة</h2>
+        <div class="cars-grid" id="carsGrid"></div>
+    </div>
+
+    <!-- نافذة حجز العميل -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalCarName" style="color: var(--primary-gold);">حجز سيارة</h3>
+                <button class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
+            </div>
+            <form id="bookingForm" onsubmit="handleBookingSubmit(event)">
+                <input type="hidden" id="selectedCarId">
+                <input type="hidden" id="selectedCarTitle">
+                <input type="hidden" id="selectedCarPrice">
+                
+                <div id="modalBookedWarning" class="booked-dates-box" style="display:none;"></div>
+
+                <div class="form-group">
+                    <label>الاسم بالكامل</label>
+                    <input type="text" id="clientName" required placeholder="أ/">
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف (واتساب)</label>
+                    <input type="tel" id="clientPhone" required placeholder="01xxxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>نظام الإيجار (ثابت ومغلق 🔒)</label>
+                    <select id="driverOption" class="locked-field" disabled>
+                        <option value="بسائق" selected>بسائق محترف (مشمول في الخدمة 🔒)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>تاريخ الاستلام</label>
+                    <input type="date" id="pickupDate" required onchange="validateSelectedDates()">
+                </div>
+                <div class="form-group">
+                    <label>عدد أيام الإيجار</label>
+                    <input type="number" id="rentalDays" min="1" value="1" required onchange="updateTotal(); validateSelectedDates();" oninput="updateTotal(); validateSelectedDates();">
+                </div>
+                <div id="dateConflictError" style="display:none; color:#fca5a5; background:rgba(239,68,68,0.18); border:1px solid #ef4444; padding:9px; border-radius:8px; font-size:0.85rem; margin-bottom:12px; font-weight:700;"></div>
+
+                <div style="background: #070b14; border: 1px solid rgba(245,158,11,0.3); padding: 12px; border-radius: 10px; margin-bottom: 14px; display:flex; justify-content:space-between; align-items:center;">
+                    <span>الإجمالي التقديري:</span>
+                    <strong id="totalPriceDisplay" style="color: var(--primary-gold); font-size: 1.25rem;">0 ج.م</strong>
+                </div>
+                <button type="submit" id="submitBookingBtn" class="whatsapp-submit">تأكيد الحجز وإرسال عبر واتساب 💬</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل دخول الأدمن -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3 style="color: var(--primary-gold);">دخول الإدارة</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" autocomplete="off">
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="adminPass" required placeholder="أدخل كلمة المرور..." autocomplete="new-password">
+                </div>
+                <button type="submit" class="book-btn">دخول لوحة التحكم</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة تحكم الأدمن -->
+    <div class="modal" id="adminDashboard">
+        <div class="modal-content" style="max-width: 720px;">
+            <div class="modal-header">
+                <h3 style="color: var(--primary-gold);">لوحة تحكم إدارة AMIGO</h3>
+                <button class="close-btn" onclick="closeModal('adminDashboard')">&times;</button>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="tab-btn active" onclick="switchTab('clientsTab', this)">📒 نوتة وحسابات العملاء</button>
+                <button class="tab-btn" onclick="switchTab('carsTab', this)">🚘 السيارات والأيام المحجوزة</button>
+                <button class="tab-btn" onclick="switchTab('passwordTab', this)">🔑 تغيير الباسورد</button>
+            </div>
+
+            <!-- تبويب حسابات العملاء والنوتة -->
+            <div id="clientsTab">
+                <form onsubmit="addClientRecord(event)" style="margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 20px;">
+                    <h4 style="margin-bottom: 12px; color: var(--primary-gold);">+ تسجيل عميل جديد في النوتة</h4>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label>اسم العميل</label>
+                            <input type="text" id="recClientName" required placeholder="اسم العميل">
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 200px;">
+                            <label>السيارة والتاريخ / المدة</label>
+                            <input type="text" id="recCarInfo" required placeholder="مثال: توسان - 3 أيام (بسائق)">
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <div class="form-group" style="flex: 1; min-width: 140px;">
+                            <label>حالة الدفع</label>
+                            <select id="recPaymentStatus" required onchange="toggleDepositFields()">
+                                <option value="deposit">دفع عربون ولسه عليه باقي</option>
+                                <option value="full">دفع المبلغ بالكامل</option>
+                                <option value="unpaid">لم يدفع بعد</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex: 1; min-width: 140px;">
+                            <label>طريقة الدفع</label>
+                            <select id="recPaymentMethod" required>
+                                <option value="نقدي 💵">نقدي</option>
+                                <option value="تحويل إنستاباي ⚡">تحويل إنستاباي (InstaPay)</option>
+                                <option value="تحويل كاش 📱">تحويل كاش (فودافون / اتصالات / أورنج)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex: 1;">
+                            <label>إجمالي الحساب (ج.م)</label>
+                            <input type="number" id="recTotal" required placeholder="مثال: 5000">
+                        </div>
+                        <div class="form-group" style="flex: 1;" id="depositInputGroup">
+                            <label>المبلغ المدفوع / العربون (ج.م)</label>
+                            <input type="number" id="recDeposit" value="0" required placeholder="مثال: 2000">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>نوتة وملاحظات إضافية</label>
+                        <textarea id="recNote" rows="2" placeholder="اكتب أي ملاحظات عن العميل أو موعد استلام باقي المبلغ..."></textarea>
+                    </div>
+
+                    <button type="submit" class="book-btn">حفظ في النوتة والسجل</button>
+                </form>
+
+                <h4 style="margin-bottom: 10px;">سجل العملاء والحسابات:</h4>
+                <div id="clientRecordsList"></div>
+            </div>
+
+            <!-- تبويب السيارات والأيام المحجوزة -->
+            <div id="carsTab" style="display: none;">
+                <form onsubmit="addCar(event)" style="margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 20px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary-gold);">+ إضافة سيارة جديدة للأسطول</h4>
+                    <div class="form-group">
+                        <input type="text" id="newCarName" required placeholder="اسم السيارة والموديل">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="newCarSpecs" required placeholder="المواصفات (مثال: SUV • أوتوماتيك • بسائق)">
+                    </div>
+
+                    <!-- اختيار الصورة من معرض الصور -->
+                    <div class="form-group">
+                        <input type="file" id="newCarImgFile" accept="image/*" style="display: none;" onchange="handleGalleryImageSelect(event)">
+                        <input type="hidden" id="newCarImgData">
+                        <div class="gallery-upload-box" onclick="document.getElementById('newCarImgFile').click()">
+                            <span style="font-size: 1.6rem;">🖼️</span>
+                            <strong id="galleryUploadText">اضغط هنا لاختيار صورة السيارة من معرض الصور</strong>
+                            <span style="font-size: 0.78rem; color: var(--text-muted);">يدعم جميع صيغ الصور (JPG, PNG, WEBP)</span>
+                        </div>
+                        <img id="newCarImgPreview" class="gallery-preview-img" alt="معاينة الصورة">
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <div class="form-group" style="flex: 1;">
+                            <input type="number" id="newCarPrice" required placeholder="السعر اليومي (ج.م)">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <input type="number" id="newCarOldPrice" placeholder="السعر قبل الخصم (اختياري)">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="newCarOffer" placeholder="نص العرض (اختياري)">
+                    </div>
+                    <button type="submit" class="book-btn">نشر السيارة في الموقع</button>
+                </form>
+
+                <h4 style="margin-bottom: 10px;">السيارات الحالية وإدارة الأيام المحجوزة:</h4>
+                <div id="adminCarsList"></div>
+            </div>
+
+            <!-- تبويب تغيير كلمة المرور -->
+            <div id="passwordTab" style="display: none;">
+                <form onsubmit="changeAdminPassword(event)">
+                    <h4 style="margin-bottom: 12px; color: var(--primary-gold);">تغيير كلمة مرور لوحة الإدارة</h4>
+                    <div class="form-group">
+                        <label>كلمة المرور الحالية</label>
+                        <input type="password" id="currentPassInput" required placeholder="أدخل الباسورد الحالي">
+                    </div>
+                    <div class="form-group">
+                        <label>كلمة المرور الجديدة</label>
+                        <input type="password" id="newPassInput" required placeholder="أدخل الباسورد الجديد">
+                    </div>
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور الجديدة</label>
+                        <input type="password" id="confirmPassInput" required placeholder="أعد إدخال الباسورد الجديد">
+                    </div>
+                    <button type="submit" class="book-btn">حفظ كلمة المرور الجديدة</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        جميع الحقوق محفوظة &copy; 2026 AMIGO Car Rental - أميجو لتأجير السيارات السياحية | <strong>إدارة Eslam fadaly</strong>
+    </footer>
+
+    <script>
+        // ================= الإعدادات الأساسية =================
+        const WHATSAPP_NUMBER = "201126018885";
+        const DEFAULT_PASS = "02255880";
+
+        function getAdminPass() {
+            return localStorage.getItem('amigo_admin_pass_v2') || DEFAULT_PASS;
+        }
+
+        // بيانات السيارات الافتراضية مع دعم الأيام المحجوزة (bookedDates)
+        let cars = JSON.parse(localStorage.getItem('amigo_cars_v2')) || [
+            {
+                id: 1,
+                name: "هيونداي توسان 2025",
+                specs: "SUV • أوتوماتيك • تكييف • خدمة VIP بسائق",
+                img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80",
+                price: 2500,
+                oldPrice: 3000,
+                offer: "عرض خاص",
+                bookedDates: []
+            },
+            {
+                id: 2,
+                name: "مرسيدس C180 فاخرة",
+                specs: "سيدان فاخرة • رجال أعمال واستقبال مطار بسائق",
+                img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80",
+                price: 4500,
+                oldPrice: "",
+                offer: "",
+                bookedDates: []
+            }
+        ];
+
+        let clientRecords = JSON.parse(localStorage.getItem('amigo_records_v2')) || [];
+
+        function saveCars() {
+            try {
+                localStorage.setItem('amigo_cars_v2', JSON.stringify(cars));
+                return true;
+            } catch (err) {
+                alert("⚠️ مساحة التخزين في المتصفح ممتلئة! يرجى حذف بعض السيارات القديمة أو اختيار صورة أصغر.");
+                return false;
+            }
+        }
+
+        function saveRecords() {
+            localStorage.setItem('amigo_records_v2', JSON.stringify(clientRecords));
+        }
+
+        // معالجة وضغط الصورة المختارة من معرض الصور
+        function handleGalleryImageSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                alert("❌ يرجى اختيار ملف صورة صالح من المعرض.");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 900;
+                    const MAX_HEIGHT = 650;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_WIDTH) {
+                            height = Math.round(height * (MAX_WIDTH / width));
+                            width = MAX_WIDTH;
+                        }
+                    } else {
+                        if (height > MAX_HEIGHT) {
+                            width = Math.round(width * (MAX_HEIGHT / height));
+                            height = MAX_HEIGHT;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // تحويل الصورة وضغطها بصيغة JPEG لتناسب التخزين
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    document.getElementById('newCarImgData').value = compressedDataUrl;
+
+                    const preview = document.getElementById('newCarImgPreview');
+                    preview.src = compressedDataUrl;
+                    preview.style.display = 'block';
+                    document.getElementById('galleryUploadText').innerText = "✅ تم اختيار الصورة بنجاح (اضغط لتغييرها)";
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // دالة لتوليد مصفوفة تواريخ انطلاقاً من تاريخ وعدد أيام
+        function getDateRange(startDateStr, daysCount) {
+            const dates = [];
+            const start = new Date(startDateStr + "T00:00:00");
+            for (let i = 0; i < daysCount; i++) {
+                const d = new Date(start);
+                d.setDate(start.getDate() + i);
+                dates.push(d.toISOString().split('T')[0]);
+            }
+            return dates;
+        }
+
+        // عرض السيارات في الصفحة الرئيسية ولوحة الإدارة
+        function renderCars() {
+            const grid = document.getElementById('carsGrid');
+            const adminList = document.getElementById('adminCarsList');
+            grid.innerHTML = '';
+            adminList.innerHTML = '';
+
+            cars.forEach(car => {
+                if (!Array.isArray(car.bookedDates)) car.bookedDates = [];
+                car.bookedDates.sort();
+
+                const bookedHtml = car.bookedDates.length > 0
+                    ? `<div class="booked-dates-box">
+                            <span class="booked-dates-title">🚫 محجوزة في الأيام التالية (غير متاحة):</span>
+                            ${car.bookedDates.map(d => `<span class="booked-date-pill">${d}</span>`).join('')}
+                       </div>`
+                    : `<div class="available-pill">✅ متاحة للحجز الفوري جميع الأيام</div>`;
+
+                grid.innerHTML += `
+                    <div class="car-card">
+                        <span class="driver-tag">🧑‍✈️ بسائق فقط</span>
+                        ${car.offer ? `<span class="offer-badge">${car.offer}</span>` : ''}
+                        <img src="${car.img}" alt="${car.name}" class="car-img" loading="lazy">
+                        <div class="car-details">
+                            <h3 class="car-title">${car.name}</h3>
+                            <p class="car-specs">${car.specs}</p>
+                            ${bookedHtml}
+                            <div class="price-box">
+                                <div>
+                                    <span class="price">${car.price} ج.م</span>
+                                    <span style="font-size:0.82rem; color:#94a3b8;">/ يوم</span>
+                                    ${car.oldPrice ? `<span class="old-price">${car.oldPrice}</span>` : ''}
+                                </div>
+                            </div>
+                            <button class="book-btn" onclick="openBooking(${car.id})">احجز الآن بسائق</button>
+                        </div>
+                    </div>
+                `;
+
+                const adminBookedBadges = car.bookedDates.length > 0
+                    ? car.bookedDates.map(d => `
+                        <span class="booked-date-pill" style="cursor:pointer;" title="اضغط لإلغاء حجز هذا اليوم" onclick="removeBookedDate(${car.id}, '${d}')">
+                            ${d} &times;
+                        </span>`).join('')
+                    : `<span style="color:#86efac; font-size:0.8rem;">لا توجد أيام محجوزة</span>`;
+
+                adminList.innerHTML += `
+                    <div class="record-item">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <div>
+                                <strong style="color:var(--primary-gold); font-size:1rem;">${car.name}</strong> - ${car.price} ج.م/يوم
+                            </div>
+                            <button class="delete-btn" onclick="deleteCar(${car.id})">حذف السيارة</button>
+                        </div>
+                        <div style="margin-bottom:8px;">
+                            <span style="font-size:0.82rem; color:#94a3b8;">الأيام المحجوزة (اضغط على التاريخ لإلغائه):</span><br>
+                            ${adminBookedBadges}
+                        </div>
+                        <div style="display:flex; gap:6px; align-items:center; margin-top:6px;">
+                            <input type="date" id="manualDate_${car.id}" style="padding:5px 8px; border-radius:6px; background:#111827; color:white; border:1px solid #334155; font-size:0.82rem;">
+                            <button type="button" class="settle-btn" onclick="addManualBookedDate(${car.id})">+ إضافة يوم محجوز</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function addManualBookedDate(carId) {
+            const input = document.getElementById(`manualDate_${carId}`);
+            if (!input.value) return alert("اختر التاريخ أولاً.");
+            const car = cars.find(c => c.id === carId);
+            if (car) {
+                if (!car.bookedDates.includes(input.value)) {
+                    car.bookedDates.push(input.value);
+                    saveCars();
+                    renderCars();
+                } else {
+                    alert("هذا اليوم مسجل كمحجوز بالفعل.");
+                }
+            }
+        }
+
+        function removeBookedDate(carId, dateStr) {
+            const car = cars.find(c => c.id === carId);
+            if (car) {
+                car.bookedDates = car.bookedDates.filter(d => d !== dateStr);
+                saveCars();
+                renderCars();
+            }
+        }
+
+        function openBooking(carId) {
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            document.getElementById('modalCarName').innerText = `حجز: ${car.name}`;
+            document.getElementById('selectedCarId').value = car.id;
+            document.getElementById('selectedCarTitle').value = car.name;
+            document.getElementById('selectedCarPrice').value = car.price;
+            document.getElementById('driverOption').value = "بسائق";
+            document.getElementById('rentalDays').value = 1;
+
+            const warningBox = document.getElementById('modalBookedWarning');
+            if (car.bookedDates && car.bookedDates.length > 0) {
+                warningBox.style.display = 'block';
+                warningBox.innerHTML = `<span class="booked-dates-title">⚠️ تنبيه: السيارة محجوزة في الأيام التالية ولا يمكن حجزها فيها:</span>` +
+                    car.bookedDates.map(d => `<span class="booked-date-pill">${d}</span>`).join('');
+            } else {
+                warningBox.style.display = 'none';
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('pickupDate');
+            dateInput.min = today;
+            dateInput.value = today;
+
+            updateTotal();
+            validateSelectedDates();
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function validateSelectedDates() {
+            const carId = Number(document.getElementById('selectedCarId').value);
+            const car = cars.find(c => c.id === carId);
+            const dateStr = document.getElementById('pickupDate').value;
+            const days = Number(document.getElementById('rentalDays').value) || 1;
+            const errorBox = document.getElementById('dateConflictError');
+            const submitBtn = document.getElementById('submitBookingBtn');
+
+            if (!car || !dateStr) return true;
+
+            const requestedDates = getDateRange(dateStr, days);
+            const conflicts = requestedDates.filter(d => (car.bookedDates || []).includes(d));
+
+            if (conflicts.length > 0) {
+                errorBox.style.display = 'block';
+                errorBox.innerText = `❌ عفواً، السيارة محجوزة بالفعل في: (${conflicts.join(' ، ')}). يرجى اختيار تاريخ أو مدة أخرى.`;
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.5';
+                submitBtn.style.cursor = 'not-allowed';
+                return false;
+            } else {
+                errorBox.style.display = 'none';
+                submitBtn.disabled = false;
+                submitBtn.style.opacity = '1';
+                submitBtn.style.cursor = 'pointer';
+                return true;
+            }
+        }
+
+        function updateTotal() {
+            const price = Number(document.getElementById('selectedCarPrice').value) || 0;
+            const days = Number(document.getElementById('rentalDays').value) || 1;
+            document.getElementById('totalPriceDisplay').innerText = (price * days) + " ج.م";
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            if (!validateSelectedDates()) return;
+
+            const carId = Number(document.getElementById('selectedCarId').value);
+            const carName = document.getElementById('selectedCarTitle').value;
+            const price = Number(document.getElementById('selectedCarPrice').value) || 0;
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const driver = "بسائق";
+            const date = document.getElementById('pickupDate').value;
+            const days = Number(document.getElementById('rentalDays').value) || 1;
+            const total = price * days;
+
+            const car = cars.find(c => c.id === carId);
+            const bookedRange = getDateRange(date, days);
+            if (car) {
+                bookedRange.forEach(d => {
+                    if (!car.bookedDates.includes(d)) car.bookedDates.push(d);
+                });
+                saveCars();
+                renderCars();
+            }
+
+            clientRecords.unshift({
+                id: Date.now(),
+                name: `${name} (${phone})`,
+                carInfo: `${carName} - من ${date} (${days} أيام) [بسائق]`,
+                status: 'unpaid',
+                paymentMethod: 'لم يحدد بعد',
+                total: total,
+                deposit: 0,
+                remaining: total,
+                note: 'حجز وارد من الموقع عبر واتساب - في انتظار تأكيد العربون'
+            });
+            saveRecords();
+
+            const whatsappMessage =
+                `*طلب حجز جديد من موقع AMIGO* 🚗%0A%0A` +
+                `👤 *الاسم:* ${encodeURIComponent(name)}%0A` +
+                `📱 *الهاتف:* ${encodeURIComponent(phone)}%0A` +
+                `🚘 *السيارة:* ${encodeURIComponent(carName)}%0A` +
+                `🧑‍✈️ *نظام الإيجار:* ${encodeURIComponent(driver)}%0A` +
+                `📅 *تاريخ الاستلام:* ${date}%0A` +
+                `⏳ *المدة:* ${days} أيام%0A` +
+                `💰 *الإجمالي التقديري:* ${total} ج.م`;
+
+            const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappMessage}`;
+            window.open(whatsappUrl, '_blank');
+
+            document.getElementById('bookingForm').reset();
+            closeModal('bookingModal');
+        }
+
+        // ================= بوابة الدخول وتغيير الباسورد =================
+        function openAdminLogin() {
+            document.getElementById('adminPass').value = "";
+            document.getElementById('loginModal').style.display = 'flex';
+            setTimeout(() => document.getElementById('adminPass').focus(), 100);
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('adminPass').value.trim();
+
+            if (pass === getAdminPass()) {
+                closeModal('loginModal');
+                document.getElementById('adminDashboard').style.display = 'flex';
+                renderRecords();
+                renderCars();
+            } else {
+                alert("❌ كلمة المرور غير صحيحة!");
+            }
+        }
+
+        function changeAdminPassword(e) {
+            e.preventDefault();
+            const currentPass = document.getElementById('currentPassInput').value.trim();
+            const newPass = document.getElementById('newPassInput').value.trim();
+            const confirmPass = document.getElementById('confirmPassInput').value.trim();
+
+            if (currentPass !== getAdminPass()) {
+                alert("❌ كلمة المرور الحالية غير صحيحة!");
+                return;
+            }
+            if (newPass.length < 4) {
+                alert("كلمة المرور الجديدة يجب أن تكون 4 أحرف أو أرقام على الأقل.");
+                return;
+            }
+            if (newPass !== confirmPass) {
+                alert("❌ كلمة المرور الجديدة وتأكيدها غير متطابقين!");
+                return;
+            }
+
+            localStorage.setItem('amigo_admin_pass_v2', newPass);
+            e.target.reset();
+            alert("✅ تم تغيير كلمة مرور الإدارة بنجاح!");
+        }
+
+        // ================= إدارة السيارات =================
+        function addCar(e) {
+            e.preventDefault();
+            const imgData = document.getElementById('newCarImgData').value;
+            if (!imgData) {
+                alert("⚠️ يرجى الضغط لاختيار صورة السيارة من معرض الصور أولاً!");
+                return;
+            }
+
+            const newCar = {
+                id: Date.now(),
+                name: document.getElementById('newCarName').value.trim(),
+                specs: document.getElementById('newCarSpecs').value.trim(),
+                img: imgData,
+                price: Number(document.getElementById('newCarPrice').value),
+                oldPrice: document.getElementById('newCarOldPrice').value,
+                offer: document.getElementById('newCarOffer').value.trim(),
+                bookedDates: []
+            };
+
+            cars.unshift(newCar);
+            if (!saveCars()) {
+                cars.shift();
+                return;
+            }
+
+            renderCars();
+            e.target.reset();
+            document.getElementById('newCarImgData').value = "";
+            document.getElementById('newCarImgPreview').style.display = "none";
+            document.getElementById('galleryUploadText').innerText = "اضغط هنا لاختيار صورة السيارة من معرض الصور";
+            alert("✅ تمت إضافة السيارة بنجاح!");
+        }
+
+        function deleteCar(id) {
+            if (!confirm("هل أنت متأكد من حذف هذه السيارة؟")) return;
+            cars = cars.filter(c => c.id !== id);
+            saveCars();
+            renderCars();
+        }
+
+        // ================= نوتة وحسابات العملاء =================
+        function toggleDepositFields() {
+            const status = document.getElementById('recPaymentStatus').value;
+            const depositGroup = document.getElementById('depositInputGroup');
+            const depositInput = document.getElementById('recDeposit');
+
+            if (status === 'full') {
+                depositGroup.style.display = 'none';
+            } else if (status === 'unpaid') {
+                depositGroup.style.display = 'none';
+                depositInput.value = 0;
+            } else {
+                depositGroup.style.display = 'block';
+            }
+        }
+
+        function addClientRecord(e) {
+            e.preventDefault();
+            const status = document.getElementById('recPaymentStatus').value;
+            const total = Number(document.getElementById('recTotal').value) || 0;
+            let deposit = 0;
+
+            if (status === 'full') {
+                deposit = total;
+            } else if (status === 'deposit') {
+                deposit = Number(document.getElementById('recDeposit').value) || 0;
+            } else {
+                deposit = 0;
+            }
+
+            const remaining = Math.max(0, total - deposit);
+            const finalStatus = remaining === 0 ? 'full' : (deposit > 0 ? 'deposit' : 'unpaid');
+
+            const record = {
+                id: Date.now(),
+                name: document.getElementById('recClientName').value.trim(),
+                carInfo: document.getElementById('recCarInfo').value.trim(),
+                status: finalStatus,
+                paymentMethod: document.getElementById('recPaymentMethod').value,
+                total: total,
+                deposit: deposit,
+                remaining: remaining,
+                note: document.getElementById('recNote').value.trim()
+            };
+
+            clientRecords.unshift(record);
+            saveRecords();
+            renderRecords();
+            e.target.reset();
+            toggleDepositFields();
+        }
+
+        function settleRemaining(id) {
+            const rec = clientRecords.find(r => r.id === id);
+            if (rec) {
+                rec.deposit = rec.total;
+                rec.remaining = 0;
+                rec.status = 'full';
+                saveRecords();
+                renderRecords();
+            }
+        }
+
+        function renderRecords() {
+            const list = document.getElementById('clientRecordsList');
+            list.innerHTML = '';
+
+            if (clientRecords.length === 0) {
+                list.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:15px;">لا توجد سجلات عملاء حتى الآن.</p>`;
+                return;
+            }
+
+            clientRecords.forEach(rec => {
+                const hasBalance = rec.remaining > 0 || rec.status !== 'full';
+
+                const statusBadge = hasBalance
+                    ? `<span class="glow-alert-badge">
+                            <span class="glow-dot"></span>
+                            ${rec.deposit > 0 ? 'دفع عربون ولسه عليه باقي' : 'لم يدفع بعد'}
+                       </span>`
+                    : `<span class="paid-normal-badge">
+                            ✔️ خالص (مدفوع بالكامل)
+                       </span>`;
+
+                list.innerHTML += `
+                    <div class="record-item" style="border-right-color: ${hasBalance ? '#fbbf24' : '#22c55e'};">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                            <div>
+                                <strong style="font-size:1.02rem; color:#fff;">${rec.name}</strong>
+                                <div style="color:#94a3b8; font-size:0.84rem;">${rec.carInfo}</div>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <div style="margin: 6px 0;">
+                            <span class="payment-method-tag">طريقة الدفع: ${rec.paymentMethod}</span>
+                        </div>
+
+                        <div style="background:rgba(255,255,255,0.03); padding:8px 10px; border-radius:8px; margin-top:6px;">
+                            الإجمالي: <strong>${rec.total} ج.م</strong> | 
+                            المدفوع: <span style="color:#4ade80; font-weight:700;">${rec.deposit} ج.م</span> | 
+                            المتبقي عليه: <span style="color:${hasBalance ? '#fbbf24' : '#94a3b8'}; font-weight:900;">${rec.remaining} ج.م</span>
+                        </div>
+
+                        ${rec.note ? `<div class="note-box">📝 <strong>نوتة:</strong> ${rec.note}</div>` : ''}
+
+                        <div class="action-row">
+                            ${hasBalance ? `<button class="settle-btn" onclick="settleRemaining(${rec.id})">✅ تم سداد الباقي بالكامل</button>` : ''}
+                            <button class="delete-btn" onclick="deleteRecord(${rec.id})">حذف من السجل</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function deleteRecord(id) {
+            if (!confirm("حذف هذا السجل من النوتة؟")) return;
+            clientRecords = clientRecords.filter(r => r.id !== id);
+            saveRecords();
+            renderRecords();
+        }
+
+        function switchTab(tabId, btn) {
+            document.getElementById('carsTab').style.display = 'none';
+            document.getElementById('clientsTab').style.display = 'none';
+            document.getElementById('passwordTab').style.display = 'none';
+            document.getElementById(tabId).style.display = 'block';
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // تشغيل مبدئي
+        toggleDepositFields();
+        renderCars();
+    </script>
+</body>
+</html>
