@@ -13,6 +13,7 @@
     <meta property="og:locale" content="ar_AR">
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <style>
         :root {
             --primary: #f59e0b;
@@ -257,7 +258,6 @@
             margin-bottom: 14px;
         }
 
-        /* صندوق الأيام المحجوزة على الكارت */
         .booked-dates-box {
             background: rgba(239, 68, 68, 0.1);
             border: 1px solid rgba(239, 68, 68, 0.35);
@@ -420,7 +420,6 @@
             border-color: var(--primary);
         }
 
-        /* زر اختيار الصورة من معرض الصور */
         .gallery-upload-box {
             display: flex;
             flex-direction: column;
@@ -452,7 +451,6 @@
             display: none;
         }
 
-        /* حقل مقفول (بسائق فقط) */
         .locked-field {
             background: rgba(245, 158, 11, 0.08) !important;
             border: 1px solid rgba(245, 158, 11, 0.4) !important;
@@ -520,7 +518,6 @@
             position: relative;
         }
 
-        /* الأيقونة المنورة لمن عليه باقي فلوس أو عربون */
         .glow-alert-badge {
             display: inline-flex;
             align-items: center;
@@ -554,7 +551,6 @@
             }
         }
 
-        /* الأيقونة العادية لمن دفع بالكامل */
         .paid-normal-badge {
             display: inline-flex;
             align-items: center;
@@ -686,7 +682,7 @@
 
                 <div class="form-group">
                     <label>الاسم بالكامل</label>
-                    <input type="text" id="clientName" required placeholder="أ/">
+                    <input type="text" id="clientName" required placeholder="أدخل الاسم بالكامل...">
                 </div>
                 <div class="form-group">
                     <label>رقم الهاتف (واتساب)</label>
@@ -816,7 +812,6 @@
                         <input type="text" id="newCarSpecs" required placeholder="المواصفات (مثال: SUV • أوتوماتيك • بسائق)">
                     </div>
 
-                    <!-- اختيار الصورة من معرض الصور -->
                     <div class="form-group">
                         <input type="file" id="newCarImgFile" accept="image/*" style="display: none;" onchange="handleGalleryImageSelect(event)">
                         <input type="hidden" id="newCarImgData">
@@ -873,15 +868,16 @@
     </footer>
 
     <script>
-        // ================= الإعدادات الأساسية =================
+        // ================= إعدادات Supabase والواتساب =================
+        const SUPABASE_URL = "https://wfvirjhhgzthikbmbscu.supabase.co";
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_bXOCqje87H-JHffnm6FmhQ_3i5v7DIq";
         const WHATSAPP_NUMBER = "201126018885";
         const DEFAULT_PASS = "02255880";
 
-        function getAdminPass() {
-            return localStorage.getItem('amigo_admin_pass_v2') || DEFAULT_PASS;
-        }
+        const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
-        // بيانات السيارات الافتراضية مع دعم الأيام المحجوزة (bookedDates)
+        let adminPass = localStorage.getItem('amigo_admin_pass_v2') || DEFAULT_PASS;
+
         let cars = JSON.parse(localStorage.getItem('amigo_cars_v2')) || [
             {
                 id: 1,
@@ -889,7 +885,7 @@
                 specs: "SUV • أوتوماتيك • تكييف • خدمة VIP بسائق",
                 img: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80",
                 price: 2500,
-                oldPrice: 3000,
+                oldPrice: "3000",
                 offer: "عرض خاص",
                 bookedDates: []
             },
@@ -907,21 +903,130 @@
 
         let clientRecords = JSON.parse(localStorage.getItem('amigo_records_v2')) || [];
 
-        function saveCars() {
+        function normalizeCarFromDb(row) {
+            let parsedDates = [];
+            if (Array.isArray(row.booked_dates)) {
+                parsedDates = row.booked_dates;
+            } else if (typeof row.booked_dates === 'string') {
+                try {
+                    parsedDates = JSON.parse(row.booked_dates) || [];
+                } catch (_) {
+                    parsedDates = [];
+                }
+            }
+            return {
+                id: Number(row.id),
+                name: row.name,
+                specs: row.specs,
+                img: row.img,
+                price: Number(row.price) || 0,
+                oldPrice: row.old_price || "",
+                offer: row.offer || "",
+                bookedDates: parsedDates
+            };
+        }
+
+        function mapCarToDb(car) {
+            return {
+                id: Number(car.id),
+                name: car.name,
+                specs: car.specs,
+                img: car.img,
+                price: Number(car.price) || 0,
+                old_price: car.oldPrice ? String(car.oldPrice) : "",
+                offer: car.offer || "",
+                booked_dates: Array.isArray(car.bookedDates) ? car.bookedDates : []
+            };
+        }
+
+        function normalizeRecordFromDb(row) {
+            return {
+                id: Number(row.id),
+                name: row.name,
+                carInfo: row.car_info,
+                status: row.status || 'unpaid',
+                paymentMethod: row.payment_method || 'لم يحدد بعد',
+                total: Number(row.total) || 0,
+                deposit: Number(row.deposit) || 0,
+                remaining: Number(row.remaining) || 0,
+                note: row.note || ""
+            };
+        }
+
+        function mapRecordToDb(rec) {
+            return {
+                id: Number(rec.id),
+                name: rec.name,
+                car_info: rec.carInfo,
+                status: rec.status,
+                payment_method: rec.paymentMethod,
+                total: Number(rec.total) || 0,
+                deposit: Number(rec.deposit) || 0,
+                remaining: Number(rec.remaining) || 0,
+                note: rec.note || ""
+            };
+        }
+
+        function cacheLocalData() {
             try {
                 localStorage.setItem('amigo_cars_v2', JSON.stringify(cars));
-                return true;
+                localStorage.setItem('amigo_records_v2', JSON.stringify(clientRecords));
+            } catch (_) {}
+        }
+
+        async function loadCloudData() {
+            try {
+                const { data: carsData, error: carsError } = await db
+                    .from('cars')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (!carsError && Array.isArray(carsData)) {
+                    cars = carsData.map(normalizeCarFromDb);
+                    cacheLocalData();
+                    renderCars();
+                }
+
+                const { data: recordsData, error: recError } = await db
+                    .from('client_records')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (!recError && Array.isArray(recordsData)) {
+                    clientRecords = recordsData.map(normalizeRecordFromDb);
+                    cacheLocalData();
+                    renderRecords();
+                }
+
+                const { data: passData, error: passError } = await db
+                    .from('admin_settings')
+                    .select('password')
+                    .eq('id', 'main_admin')
+                    .single();
+
+                if (!passError && passData && passData.password) {
+                    adminPass = passData.password;
+                    localStorage.setItem('amigo_admin_pass_v2', adminPass);
+                }
             } catch (err) {
-                alert("⚠️ مساحة التخزين في المتصفح ممتلئة! يرجى حذف بعض السيارات القديمة أو اختيار صورة أصغر.");
-                return false;
+                console.warn("تعذر المزامنة الفورية مع السحابة، يتم عرض النسخة المحلية:", err);
             }
         }
 
-        function saveRecords() {
-            localStorage.setItem('amigo_records_v2', JSON.stringify(clientRecords));
+        function subscribeRealtime() {
+            db.channel('amigo-realtime-channel')
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'cars' }, () => {
+                    loadCloudData();
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'client_records' }, () => {
+                    loadCloudData();
+                })
+                .on('postgres_changes', { event: '*', schema: 'public', table: 'admin_settings' }, () => {
+                    loadCloudData();
+                })
+                .subscribe();
         }
 
-        // معالجة وضغط الصورة المختارة من معرض الصور
         function handleGalleryImageSelect(event) {
             const file = event.target.files[0];
             if (!file) return;
@@ -958,7 +1063,6 @@
                     const ctx = canvas.getContext('2d');
                     ctx.drawImage(img, 0, 0, width, height);
 
-                    // تحويل الصورة وضغطها بصيغة JPEG لتناسب التخزين
                     const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
                     document.getElementById('newCarImgData').value = compressedDataUrl;
 
@@ -972,7 +1076,6 @@
             reader.readAsDataURL(file);
         }
 
-        // دالة لتوليد مصفوفة تواريخ انطلاقاً من تاريخ وعدد أيام
         function getDateRange(startDateStr, daysCount) {
             const dates = [];
             const start = new Date(startDateStr + "T00:00:00");
@@ -984,7 +1087,6 @@
             return dates;
         }
 
-        // عرض السيارات في الصفحة الرئيسية ولوحة الإدارة
         function renderCars() {
             const grid = document.getElementById('carsGrid');
             const adminList = document.getElementById('adminCarsList');
@@ -1051,27 +1153,47 @@
             });
         }
 
-        function addManualBookedDate(carId) {
+        async function addManualBookedDate(carId) {
             const input = document.getElementById(`manualDate_${carId}`);
             if (!input.value) return alert("اختر التاريخ أولاً.");
             const car = cars.find(c => c.id === carId);
-            if (car) {
-                if (!car.bookedDates.includes(input.value)) {
-                    car.bookedDates.push(input.value);
-                    saveCars();
-                    renderCars();
-                } else {
-                    alert("هذا اليوم مسجل كمحجوز بالفعل.");
-                }
+            if (!car) return;
+
+            if (car.bookedDates.includes(input.value)) {
+                return alert("هذا اليوم مسجل كمحجوز بالفعل.");
+            }
+
+            car.bookedDates.push(input.value);
+            cacheLocalData();
+            renderCars();
+
+            const { error } = await db
+                .from('cars')
+                .update({ booked_dates: car.bookedDates })
+                .eq('id', carId);
+
+            if (error) {
+                alert("⚠️ حدث خطأ أثناء حفظ اليوم المحجوز في قاعدة البيانات.");
+                await loadCloudData();
             }
         }
 
-        function removeBookedDate(carId, dateStr) {
+        async function removeBookedDate(carId, dateStr) {
             const car = cars.find(c => c.id === carId);
-            if (car) {
-                car.bookedDates = car.bookedDates.filter(d => d !== dateStr);
-                saveCars();
-                renderCars();
+            if (!car) return;
+
+            car.bookedDates = car.bookedDates.filter(d => d !== dateStr);
+            cacheLocalData();
+            renderCars();
+
+            const { error } = await db
+                .from('cars')
+                .update({ booked_dates: car.bookedDates })
+                .eq('id', carId);
+
+            if (error) {
+                alert("⚠️ حدث خطأ أثناء تحديث الأيام المحجوزة في قاعدة البيانات.");
+                await loadCloudData();
             }
         }
 
@@ -1140,7 +1262,7 @@
             document.getElementById('totalPriceDisplay').innerText = (price * days) + " ج.م";
         }
 
-        function handleBookingSubmit(e) {
+        async function handleBookingSubmit(e) {
             e.preventDefault();
             if (!validateSelectedDates()) return;
 
@@ -1160,11 +1282,13 @@
                 bookedRange.forEach(d => {
                     if (!car.bookedDates.includes(d)) car.bookedDates.push(d);
                 });
-                saveCars();
-                renderCars();
+                await db
+                    .from('cars')
+                    .update({ booked_dates: car.bookedDates })
+                    .eq('id', carId);
             }
 
-            clientRecords.unshift({
+            const newRecord = {
                 id: Date.now(),
                 name: `${name} (${phone})`,
                 carInfo: `${carName} - من ${date} (${days} أيام) [بسائق]`,
@@ -1174,8 +1298,16 @@
                 deposit: 0,
                 remaining: total,
                 note: 'حجز وارد من الموقع عبر واتساب - في انتظار تأكيد العربون'
-            });
-            saveRecords();
+            };
+
+            clientRecords.unshift(newRecord);
+            cacheLocalData();
+            renderCars();
+            renderRecords();
+
+            await db
+                .from('client_records')
+                .insert(mapRecordToDb(newRecord));
 
             const whatsappMessage =
                 `*طلب حجز جديد من موقع AMIGO* 🚗%0A%0A` +
@@ -1205,7 +1337,7 @@
             e.preventDefault();
             const pass = document.getElementById('adminPass').value.trim();
 
-            if (pass === getAdminPass()) {
+            if (pass === adminPass) {
                 closeModal('loginModal');
                 document.getElementById('adminDashboard').style.display = 'flex';
                 renderRecords();
@@ -1215,13 +1347,13 @@
             }
         }
 
-        function changeAdminPassword(e) {
+        async function changeAdminPassword(e) {
             e.preventDefault();
             const currentPass = document.getElementById('currentPassInput').value.trim();
             const newPass = document.getElementById('newPassInput').value.trim();
             const confirmPass = document.getElementById('confirmPassInput').value.trim();
 
-            if (currentPass !== getAdminPass()) {
+            if (currentPass !== adminPass) {
                 alert("❌ كلمة المرور الحالية غير صحيحة!");
                 return;
             }
@@ -1234,13 +1366,23 @@
                 return;
             }
 
+            adminPass = newPass;
             localStorage.setItem('amigo_admin_pass_v2', newPass);
+
+            const { error } = await db
+                .from('admin_settings')
+                .upsert({ id: 'main_admin', password: newPass });
+
             e.target.reset();
-            alert("✅ تم تغيير كلمة مرور الإدارة بنجاح!");
+            if (error) {
+                alert("✅ تم تغيير الباسورد محلياً، وسيتمتحديثه سحابياً فور توفر الاتصال.");
+            } else {
+                alert("✅ تم تغيير كلمة مرور الإدارة وحفظها في قاعدة البيانات بنجاح!");
+            }
         }
 
         // ================= إدارة السيارات =================
-        function addCar(e) {
+        async function addCar(e) {
             e.preventDefault();
             const imgData = document.getElementById('newCarImgData').value;
             if (!imgData) {
@@ -1260,24 +1402,40 @@
             };
 
             cars.unshift(newCar);
-            if (!saveCars()) {
-                cars.shift();
-                return;
+            cacheLocalData();
+            renderCars();
+
+            const { error } = await db
+                .from('cars')
+                .insert(mapCarToDb(newCar));
+
+            if (error) {
+                alert("⚠️ تم الحفظ مؤقتاً ولكن حدث خطأ في رفع السيارة إلى Supabase: " + error.message);
+            } else {
+                alert("✅ تمت إضافة السيارة ونشرها في قاعدة البيانات بنجاح!");
             }
 
-            renderCars();
             e.target.reset();
             document.getElementById('newCarImgData').value = "";
             document.getElementById('newCarImgPreview').style.display = "none";
             document.getElementById('galleryUploadText').innerText = "اضغط هنا لاختيار صورة السيارة من معرض الصور";
-            alert("✅ تمت إضافة السيارة بنجاح!");
         }
 
-        function deleteCar(id) {
+        async function deleteCar(id) {
             if (!confirm("هل أنت متأكد من حذف هذه السيارة؟")) return;
             cars = cars.filter(c => c.id !== id);
-            saveCars();
+            cacheLocalData();
             renderCars();
+
+            const { error } = await db
+                .from('cars')
+                .delete()
+                .eq('id', id);
+
+            if (error) {
+                alert("⚠️ حدث خطأ أثناء حذف السيارة من قاعدة البيانات.");
+                await loadCloudData();
+            }
         }
 
         // ================= نوتة وحسابات العملاء =================
@@ -1296,7 +1454,7 @@
             }
         }
 
-        function addClientRecord(e) {
+        async function addClientRecord(e) {
             e.preventDefault();
             const status = document.getElementById('recPaymentStatus').value;
             const total = Number(document.getElementById('recTotal').value) || 0;
@@ -1326,20 +1484,43 @@
             };
 
             clientRecords.unshift(record);
-            saveRecords();
+            cacheLocalData();
             renderRecords();
+
+            const { error } = await db
+                .from('client_records')
+                .insert(mapRecordToDb(record));
+
+            if (error) {
+                alert("⚠️ حدث خطأ أثناء حفظ سجل العميل في قاعدة البيانات.");
+            }
+
             e.target.reset();
             toggleDepositFields();
         }
 
-        function settleRemaining(id) {
+        async function settleRemaining(id) {
             const rec = clientRecords.find(r => r.id === id);
-            if (rec) {
-                rec.deposit = rec.total;
-                rec.remaining = 0;
-                rec.status = 'full';
-                saveRecords();
-                renderRecords();
+            if (!rec) return;
+
+            rec.deposit = rec.total;
+            rec.remaining = 0;
+            rec.status = 'full';
+            cacheLocalData();
+            renderRecords();
+
+            const { error } = await db
+                .from('client_records')
+                .update({
+                    deposit: rec.deposit,
+                    remaining: 0,
+                    status: 'full'
+                })
+                .eq('id', id);
+
+            if (error) {
+                alert("⚠️ حدث خطأ أثناء تحديث حالة السداد في قاعدة البيانات.");
+                await loadCloudData();
             }
         }
 
@@ -1395,11 +1576,21 @@
             });
         }
 
-        function deleteRecord(id) {
+        async function deleteRecord(id) {
             if (!confirm("حذف هذا السجل من النوتة؟")) return;
             clientRecords = clientRecords.filter(r => r.id !== id);
-            saveRecords();
+            cacheLocalData();
             renderRecords();
+
+            const { error } = await db
+                .from('client_records')
+                .delete()
+                .eq('id', id);
+
+            if (error) {
+                alert("⚠️ حدث خطأ أثناء حذف السجل من قاعدة البيانات.");
+                await loadCloudData();
+            }
         }
 
         function switchTab(tabId, btn) {
@@ -1415,9 +1606,13 @@
             document.getElementById(id).style.display = 'none';
         }
 
-        // تشغيل مبدئي
+        // تشغيل مبدئي + مزامنة السحابة
         toggleDepositFields();
         renderCars();
+        renderRecords();
+        loadCloudData();
+        subscribeRealtime();
     </script>
 </body>
 </html>
+
